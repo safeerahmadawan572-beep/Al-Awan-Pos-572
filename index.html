@@ -530,6 +530,35 @@ body::before{background:radial-gradient(900px 420px at 90% -8%,var(--green2),tra
 body[data-t="dark"] #custResults{background:#18233a}
 body[data-t="dark"] #custResults div{color:#e8eefc;border-color:#2b3850}
 body[data-t="dark"] #custResults div small{color:#9fb0cf}
+
+/* Al Awan Cash & Carry — modern, high-contrast POS refresh (visual-only) */
+:root{--green:#087f8c;--dark:#123047;--green2:#10a6a0;--green3:#42c6b5;--tint:#e6f5f4;--line:#d6e7e8;--bg:#f3f7fa;--bg1:#eaf3f7;--bg2:#f5f8fb;--ink:#172b3a}
+body{color:var(--ink);background:linear-gradient(145deg,#edf5f8,#f7fafc 55%,#e8f5f3);background-attachment:fixed}
+header{background:linear-gradient(115deg,#102d46 0%,#087f8c 62%,#10a6a0 100%)!important;color:#fff!important;border-bottom:3px solid #42c6b5;box-shadow:0 8px 24px rgba(16,45,70,.18)}
+header h1{letter-spacing:.1px;text-shadow:0 1px 2px #0002}
+nav.no-print{background:rgba(243,248,250,.96)!important;border:1px solid #dbe8ec;border-radius:0 0 16px 16px;box-shadow:0 5px 16px rgba(16,45,70,.08)!important;position:sticky;top:0;z-index:20}
+nav.no-print button{background:#fff!important;color:#18384c!important;border:1px solid #d7e5e9!important;box-shadow:0 2px 5px rgba(16,45,70,.07)!important}
+nav.no-print button.active{background:linear-gradient(135deg,#123047,#087f8c)!important;color:#fff!important;border-color:#087f8c!important}
+.panel,.stat,.card,.benefit{border:1px solid #dce8ec;border-top:3px solid #10a6a0;border-radius:15px;box-shadow:0 5px 16px rgba(16,45,70,.055)}
+.kpi{border:1px solid #dce8ec!important;border-radius:15px!important;box-shadow:0 5px 14px rgba(16,45,70,.08)!important}
+button,.btn{background:linear-gradient(135deg,#087f8c,#10a6a0);color:#fff!important;border:1px solid #087f8c!important;border-radius:10px;font-weight:750;box-shadow:0 2px 5px rgba(8,127,140,.13);opacity:1!important;visibility:visible!important;filter:none!important;text-shadow:none!important}
+button.secondary,.btn.secondary{background:#e7f1f5!important;color:#17384d!important;border:1px solid #bfd4df!important;box-shadow:none!important}
+button.danger{background:#fff0f0!important;color:#a52222!important;border:1px solid #f1c4c4!important}
+button:disabled{opacity:.55!important;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #64c9c1;outline-offset:2px}
+.actions button,.formgrid button,.toolbar button,.catbar button,.qty button,.sale-actions button,.dba button,#billPanel button{min-height:42px;opacity:1!important;visibility:visible!important;display:inline-flex;align-items:center;justify-content:center}
+input,select,textarea{background:#fff;color:#173044;border-color:#cbdde4}
+.product{background:#fff;border:1px solid #d8e7eb;border-radius:13px;box-shadow:0 3px 10px rgba(16,45,70,.045)}
+.product button{margin-top:auto;min-height:42px}
+.product .price,.grand{color:#087f8c!important}
+#checkout{background:linear-gradient(120deg,#123047,#087f8c)!important;color:#fff!important;min-height:48px;border:0!important}
+#tab-settings .panel:has(button[onclick="startFresh()"]) {display:none!important}
+#tab-dashboard .dash-top{background:linear-gradient(115deg,#123047,#087f8c 65%,#10a6a0)!important;border-radius:18px!important;box-shadow:0 10px 24px rgba(16,45,70,.16)!important}
+#tab-dashboard .dash-top h2{color:#fff!important}
+.tablewrap{border-radius:10px}
+th{background:#eaf2f5;color:#254357}
+@media(max-width:700px){main{padding:9px!important}nav.no-print{gap:6px!important;padding:8px!important}nav.no-print button{min-width:68px!important;flex:1 1 calc(25% - 6px)!important;padding:9px 5px!important;font-size:11.5px!important}.panel{padding:12px!important}.actions{gap:7px}.actions button{flex:1 1 auto}.formgrid{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
 <div id="adminGate" style="position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px">
@@ -993,11 +1022,11 @@ var auditLog=(function(){try{return JSON.parse(localStorage.getItem('awa_audit')
 function audit(act,detail){try{auditLog.unshift({t:Date.now(),who:__role==='cashier'?'Cashier':'Admin',act:act,d:String(detail||'').slice(0,220)});if(auditLog.length>800)auditLog.length=800;localStorage.setItem('awa_audit',JSON.stringify(auditLog))}catch(e){}}
 const __boot=(()=>{try{return{t:+localStorage.getItem('awa_saved_t')||0,has:!!(localStorage.getItem('awa_sales')||localStorage.getItem('awa_products'))}}catch(e){return{t:0,has:false}}})();
 let products=[],sales=[],expenses=[],customers=[],customerPayments=[],customerCredits=[],cart=[],webCart={},settings={name:'Al Awan Super Store',phone:'',whatsapp:'',address:''};
+window.__awaBootCorrupt=false;
 let categories=['Groceries','Drinks','Household items'];
-try{products=JSON.parse(localStorage.getItem('awa_products')||'null')||seed.map((p,i)=>({...p,id:'p'+(i+1)}));sales=JSON.parse(localStorage.getItem('awa_sales')||'[]');expenses=JSON.parse(localStorage.getItem('awa_expenses')||'[]');customers=JSON.parse(localStorage.getItem('awa_customers')||'[]');customerPayments=JSON.parse(localStorage.getItem('awa_customer_payments')||'[]');customerCredits=JSON.parse(localStorage.getItem('awa_customer_credits')||'[]');settings={...settings,...JSON.parse(localStorage.getItem('awa_settings')||'{}')};categories=JSON.parse(localStorage.getItem('awa_categories')||'null')||categories;products.forEach(p=>{if(p.category&&!categories.includes(p.category))categories.push(p.category)});}catch(e){products=seed.map((p,i)=>({...p,id:'p'+(i+1)}));}
-try{if(settings&&settings.name==='Al Awan Cash & Carry'){settings.name='Al Awan Super Store';localStorage.setItem('awa_settings',JSON.stringify(settings))}}catch(e){}
+try{products=JSON.parse(localStorage.getItem('awa_products')||'null')||seed.map((p,i)=>({...p,id:'p'+(i+1)}));sales=JSON.parse(localStorage.getItem('awa_sales')||'[]');expenses=JSON.parse(localStorage.getItem('awa_expenses')||'[]');customers=JSON.parse(localStorage.getItem('awa_customers')||'[]');customerPayments=JSON.parse(localStorage.getItem('awa_customer_payments')||'[]');customerCredits=JSON.parse(localStorage.getItem('awa_customer_credits')||'[]');settings={...settings,...JSON.parse(localStorage.getItem('awa_settings')||'{}')};categories=JSON.parse(localStorage.getItem('awa_categories')||'null')||categories;products.forEach(p=>{if(p.category&&!categories.includes(p.category))categories.push(p.category)});}catch(e){window.__awaBootCorrupt=true;console.error('POS data read failed; writes are disabled to protect existing records.',e);}
 const DEFAULT_LOGO='data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='58' fill='#0f5a1e'/><circle cx='60' cy='60' r='51' fill='none' stroke='#f5c518' stroke-width='3'/><path d='M30 36h12l9 31h32l8-23H46' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='56' cy='78' r='5' fill='#f5c518'/><circle cx='80' cy='78' r='5' fill='#f5c518'/><text x='60' y='100' text-anchor='middle' font-family='Arial' font-weight='700' font-size='12' fill='#fff'>AL AWAN</text></svg>");
-try{if(settings&&(!settings.logo||settings.logo.indexOf('data:image/svg+xml;utf8,')===0))settings.logo=DEFAULT_LOGO;if(settings&&!settings.lookV2){settings.accent='#146c2e';settings.lookV2=1;localStorage.setItem('awa_settings',JSON.stringify(settings))}document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="'+(settings.logo||DEFAULT_LOGO)+'">')}catch(e){}
+try{if(settings&&(!settings.logo||settings.logo.indexOf('data:image/svg+xml;utf8,')===0))settings.logo=DEFAULT_LOGO;document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="'+(settings.logo||DEFAULT_LOGO)+'">')}catch(e){}
 
 // Basic local screen lock. It is not a server-secured authentication system.
 let adminMode = localStorage.getItem('awa_admin_phone') ? 'login' : 'setup';
@@ -1051,7 +1080,7 @@ function snapMap(){return{awa_suppliers:suppliers,awa_purchases:purchases,awa_su
 function applySnap(d){const v=(k,def)=>{try{const x=JSON.parse(d[k]);return x==null?def:x}catch(e){return def}};
  suppliers=v('awa_suppliers',suppliers);purchases=v('awa_purchases',purchases);supplierPayments=v('awa_supplier_payments',supplierPayments);products=v('awa_products',products);sales=v('awa_sales',sales);expenses=v('awa_expenses',expenses);customers=v('awa_customers',customers);customerPayments=v('awa_customer_payments',customerPayments);customerCredits=v('awa_customer_credits',customerCredits);settings={...settings,...v('awa_settings',{})};categories=v('awa_categories',categories);auditLog=v('awa_audit',auditLog)}
 let __saveWarned=false,__idbReady=false;
-function save(){try{cloudSchedule()}catch(e){}
+function save(){if(window.__awaBootCorrupt){console.warn('POS save blocked: existing data could not be read.');return false}try{cloudSchedule()}catch(e){}
  let m;try{m=snapMap()}catch(e){return}
  const strs={};for(const k in m)strs[k]=JSON.stringify(m[k]);
  const t=Date.now(),old={},done=[];let ok=true;
@@ -1098,7 +1127,7 @@ window.addEventListener('scroll',()=>updateFab(),{passive:true});window.addEvent
 function mmFill(){const k=mmMonth.value,m=(settings.monthly||{})[k]||{};mmSale.value=m.sale??'';mmBuy.value=m.buy??'';mmExp.value=m.exp??''}
 function mmSave(){const k=mmMonth.value;if(!k)return alert('Pehle month chunein.');const g=x=>x.value===''?null:Number(x.value),o={};const s=g(mmSale),b=g(mmBuy),e=g(mmExp);if([s,b,e].some(v=>v!==null&&!(v>=0)))return alert('Amount theek likhein.');if(s!==null)o.sale=s;if(b!==null)o.buy=b;if(e!==null)o.exp=e;settings.monthly=settings.monthly||{};if(Object.keys(o).length)settings.monthly[k]=o;else delete settings.monthly[k];save();renderAll()}
 function mmClear(){const k=mmMonth.value;if(!k||!(settings.monthly||{})[k])return mmFill();if(!confirm('Is mahine ka khud likha hisaab hata kar auto par karna hai?'))return;delete settings.monthly[k];save();mmFill();renderAll()}
-function cleanImported(){let ch=false;const n=expenses.length;expenses=expenses.filter(e=>!String(e.id||'').startsWith('IE-'));if(expenses.length!==n)ch=true;if(!settings.cleanV2){delete settings.monthly;settings.cleanV2=1;ch=true}if(ch)save()}
+function cleanImported(){/* Disabled: startup must not delete expenses or rewrite saved settings. */}
 function renderDxMonths(){const el=document.getElementById('dxMonths');if(!el)return;const mo=settings.monthly||{},ex={},sl={},bu={},ym=d=>{const x=new Date(d);return isNaN(x)?'':x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};expenses.forEach(e=>{const k=(e.date||'').slice(0,7);if(/^\d{4}-\d\d$/.test(k))ex[k]=(ex[k]||0)+(+e.amount||0)});sales.forEach(s=>{const k=ym(s.date);if(k)sl[k]=(sl[k]||0)+(+s.total||0)});purchases.forEach(x=>{const k=ym(x.date);if(k)bu[k]=(bu[k]||0)+(+x.total||0)});
  if(!mmMonth.value){mmMonth.value=dxMonth.value;mmFill()}
  const keys=[...new Set([...Object.keys(ex),...Object.keys(sl),...Object.keys(bu),...Object.keys(mo)])].sort().reverse(),sel=document.getElementById('dxMonth').value,r0=n=>'Rs '+Math.round(n).toLocaleString('en-PK');let ts=0,tb=0,te=0;
@@ -1802,7 +1831,7 @@ function applyCount(){const ch=products.filter(p=>countVals[p.id]!==undefined&&c
  const val=ch.reduce((a,p)=>a+(+countVals[p.id]-p.stock)*(+p.cost||0),0);
  if(!confirm(ch.length+' products will be corrected.\nNet value difference at cost: '+money(val)+'\nApply?'))return;
  ch.forEach(p=>p.stock=+countVals[p.id]);settings.countLog=(settings.countLog||[]).concat({date:new Date().toISOString(),n:ch.length,value:val}).slice(-30);countVals={};save();renderAll();alert('Stock corrected for '+ch.length+' products.')}
-function startFresh(){const o={s:sfSales.checked,e:sfExp.checked,c:sfCust.checked,u:sfSup.checked,z:sfStock.checked,p:sfProd.checked};if(!Object.values(o).some(Boolean))return alert('Tick what you want to clear.');
+function startFresh(){return alert('Data safety: Start fresh is disabled because this POS contains real business records. Export a backup before any manual data changes.');const o={s:sfSales.checked,e:sfExp.checked,c:sfCust.checked,u:sfSup.checked,z:sfStock.checked,p:sfProd.checked};if(!Object.values(o).some(Boolean))return alert('Tick what you want to clear.');
  if(!confirm('A backup file will download first. Keep it safe. Continue?'))return;backup();
  if((prompt('Type DELETE (capital letters) to confirm clearing the selected data:')||'').trim()!=='DELETE')return alert('Cancelled. Nothing was deleted.');
  if(o.s)sales=[];if(o.e)expenses=[];if(o.c){customers=[];customerPayments=[];customerCredits=[]}if(o.u){suppliers=[];purchases=[];supplierPayments=[]}if(o.p)products=[];else if(o.z)products.forEach(p=>p.stock=0);cart=[];save();renderAll();alert('Done. Selected data cleared.')}
@@ -2148,7 +2177,7 @@ function saveSettings(){settings={...settings,name:document.getElementById('sn')
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({products,sales,expenses,customers,customerPayments,customerCredits,suppliers,purchases,supplierPayments,settings,categories,auditLog},null,2)],{type:'application/json'}));a.href=u;a.download='al-awan-store-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function exportBackup(){const data=JSON.stringify({products,sales,expenses,customers,customerPayments,customerCredits,suppliers,purchases,supplierPayments,settings,categories,auditLog},null,2);const file=new File([data],'al-awan-store-backup.json',{type:'application/json'});try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Al Awan Super Store POS Backup',text:'POS backup file'});markBackup();return}}catch(e){if(e&&e.name==='AbortError')return}backup();markBackup();alert('Backup download started. You can upload this file to Google Drive from your phone.')}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.sales))throw new Error('file mein products/sales nahi mile');if(!confirm('Replace current data with this backup?\n('+d.products.length+' products, '+d.sales.length+' bills)'))return;products=d.products;sales=d.sales;expenses=Array.isArray(d.expenses)?d.expenses:[];customers=Array.isArray(d.customers)?d.customers:[];customerPayments=Array.isArray(d.customerPayments)?d.customerPayments:[];customerCredits=Array.isArray(d.customerCredits)?d.customerCredits:[];suppliers=Array.isArray(d.suppliers)?d.suppliers:[];purchases=Array.isArray(d.purchases)?d.purchases:[];supplierPayments=Array.isArray(d.supplierPayments)?d.supplierPayments:[];settings={...settings,...(d.settings||{})};categories=Array.isArray(d.categories)?d.categories:['Groceries','Drinks','Household items'];auditLog=Array.isArray(d.auditLog)?d.auditLog:auditLog;products.forEach(p=>{if(p.category&&!categories.includes(p.category))categories.push(p.category)});save();renderAll();markBackup();let cl=false;try{if(CL.get()){cl=true;localStorage.setItem('awa_cloud_force','1');clearTimeout(cloudTimer);cloudPush()}}catch(_){}alert('Backup restored: '+products.length+' products, '+sales.length+' bills'+(cl?'\nCloud par bhi upload ho raha hai.':''))}catch(err){alert('Invalid backup file'+(err&&err.message?': '+err.message:''))}e.target.value=''};r.readAsText(f)}
-function resetAll(){if(!confirm('Clear sales and restore starter products? This cannot be undone unless you have a backup.'))return;products=seed.map((p,i)=>({...p,id:'p'+(i+1)}));sales=[];expenses=[];customers=[];customerPayments=[];customerCredits=[];cart=[];webCart={};categories=['Groceries','Drinks','Household items'];settings={name:'Al Awan Super Store',phone:'',whatsapp:'',address:''};save();renderAll()}
+function resetAll(){return alert('Data safety: Reset is disabled to protect your real business records.');if(!confirm('Clear sales and restore starter products? This cannot be undone unless you have a backup.'))return;products=seed.map((p,i)=>({...p,id:'p'+(i+1)}));sales=[];expenses=[];customers=[];customerPayments=[];customerCredits=[];cart=[];webCart={};categories=['Groceries','Drinks','Household items'];settings={name:'Al Awan Super Store',phone:'',whatsapp:'',address:''};save();renderAll()}
 document.getElementById('reportFrom').addEventListener('change',renderReports);document.getElementById('reportTo').addEventListener('change',renderReports);document.getElementById('expenseDate').value=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 cleanImported();
 renderAll();
@@ -2160,8 +2189,9 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
  window.addEventListener('pagehide',saveDraft);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
  document.getElementById('payment').addEventListener('change',renderCart);restoreDraft();__draftReady=true;saveDraft()})();
 idbGet().then(s=>{let restored=false;if(s&&s.data){
- if(!__boot.has||s.t>__boot.t){try{applySnap(s.data);restored=true}catch(e){console.error(e)}}}
- __idbReady=true;if(restored){renderAll();save();alert('✅ Aap ka data backup copy se wapas aa gaya.')}else save()}).catch(()=>{__idbReady=true});
+ let allow=!__boot.has;if(__boot.has&&s.t>__boot.t){allow=confirm('A newer offline backup copy was found. Restore it? Your current browser records will first be exported as a backup. Choose Cancel to keep the current records.');if(allow){try{backup()}catch(e){allow=false;alert('Could not create a safety backup. Current records will be kept.')}}}
+ if(allow&&(!__boot.has||s.t>__boot.t)){try{applySnap(s.data);restored=true}catch(e){console.error(e)}}}
+ __idbReady=true;if(restored){window.__awaBootCorrupt=false;renderAll();save();alert('✅ Aap ka data backup copy se wapas aa gaya.')}else if(!window.__awaBootCorrupt)save();else{const g=document.getElementById('adminGate');if(g){g.style.display='flex';g.innerHTML='<div class="panel" style="max-width:460px;padding:22px"><h2>⚠️ POS data safety lock</h2><p>Existing browser data could not be read. To protect your real business records, this app has stopped saving changes. Do not add, edit, or delete anything. Reload once; if the warning remains, restore your latest exported backup before continuing.</p></div>'}}}).catch(()=>{__idbReady=true;if(window.__awaBootCorrupt){const g=document.getElementById('adminGate');if(g){g.style.display='flex';g.innerHTML='<div class="panel" style="max-width:460px;padding:22px"><h2>⚠️ POS data safety lock</h2><p>Existing browser data could not be read and the backup copy is unavailable. Saving is disabled to protect your records. Restore your latest exported backup before continuing.</p></div>'}}});
 </script><button id="billFab" type="button" onclick="fabGo()" style="display:none;position:fixed;right:12px;bottom:14px;z-index:50;border-radius:999px;padding:12px 18px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3)">🧾 Bill</button>
 <script>
 /* Contacts upload for Customer tab */
